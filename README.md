@@ -1,153 +1,102 @@
-<div align="center">
-🛍️ USED-ITEMS-HUB
-🚚 Community Marketplace with Smart Delivery & OTP Tracking
+# Used Items Hub
 
-Full-Stack • Real-World Workflow • Maps Integration • Secure Transactions
+A community marketplace for buying, selling, and renting pre-owned items. Built with React, TypeScript, Vite, and Supabase.
 
+## Features
 
+- Email/password authentication and Google OAuth
+- User profiles and KYC document workflow
+- Create, edit, browse, and manage item listings
+- Item image storage, search, and category filters
+- Cart, checkout, and order history
+- Pickup and delivery OTP verification
+- Order status timeline and tracking UI
+- Google Maps address and distance helpers
 
+> Payment handling is currently a mock transaction workflow. Configure and test Supabase policies before treating this as a live marketplace.
 
+## Tech stack
 
+| Area | Technology |
+|---|---|
+| Frontend | React 19, TypeScript |
+| Build tooling | Vite 7 |
+| Backend services | Supabase Auth, Postgres, Storage |
+| Routing | React Router 7 |
+| Maps | Google Maps APIs (optional) |
 
-</div>
-✨ Overview
+## Repository layout
 
-USED-ITEMS-HUB is a real-world full-stack marketplace where users can Rent, Buy, or Sell used items within their community.
+```text
+.
+├── public/                 # Static assets
+├── src/
+│   ├── components/         # Shared UI components
+│   ├── context/            # Authentication and cart providers
+│   ├── lib/                # Supabase client and domain utilities
+│   ├── pages/              # Route-level screens
+│   ├── routes/             # Route guards
+│   ├── assets/             # Imported frontend assets
+│   ├── App.tsx
+│   ├── main.tsx            # Application entry and route composition
+│   └── index.css
+├── docs/DEPLOYMENT.md      # Deployment runbook
+├── supabase-schema.sql     # Database schema
+├── package.json
+├── vite.config.ts
+└── vercel.json
+```
 
-Ye koi basic CRUD project nahi hai — yahan Authentication, Image Storage, Distance-based Delivery Pricing, OTP Handover System, aur Order Tracking jaisi production-level cheezein implement ki gayi hain.
+## Requirements
 
-This project simulates how modern marketplaces like OLX + Dunzo + Amazon Local might work under the hood.
+- Node.js 20.19+ or 22.12+
+- npm
+- A Supabase project
+- Google Maps API key only if map-dependent features are used
 
-🧩 Core Features
-🔐 Authentication & User System
+## Local setup
 
-✔ Email/Password Login
-✔ Google OAuth Login
-✔ Private Routes Protection
-✔ Auto Profile Creation on Signup
-✔ KYC Document Upload & Status Tracking
+```bash
+git clone https://github.com/Nikonus/used_item_platform.git
+cd used_item_platform
+npm ci
+cp .env.example .env
+```
 
-🛒 Marketplace Engine
+Fill `.env` with your Supabase URL and anon key. The Google Maps key is optional. Then run:
 
-✔ Add item for Rent or Sell
-✔ Upload multiple item images
-✔ Browse active listings
-✔ Category & condition filters
-✔ Detailed item pages with seller info
-✔ Manage your own listings
-
-🚚 Smart Delivery System
-
-✔ Address Autocomplete using Google Maps
-✔ Distance calculation (Seller → Buyer)
-✔ Delivery Fee based on distance
-✔ Standard vs Express delivery options
-
-📦 Order Workflow
-
-✔ Add to Cart & Checkout
-✔ Order creation in database
-✔ Transaction logging (mock payment)
-✔ Order status progression:
-Paid → Picked Up → Delivered
-
-🔐 OTP-Based Handover Security
-
-✔ Pickup OTP (Seller verifies courier handover)
-✔ Delivery OTP (Buyer verifies delivery)
-✔ Prevents fake deliveries & fraud
-
-📍 Live Order Tracking
-
-✔ Visual timeline UI
-✔ Pickup & delivery timestamps
-✔ Role-based OTP verification (Seller vs Buyer)
-
-🧠 Tech Stack
-Layer	Technology
-Frontend	React + Vite + TypeScript
-Backend	Supabase (Postgres, Auth, Storage)
-Maps	Google Maps API (Places + Distance Matrix)
-State	React Context API
-Routing	React Router
-Deployment	Vercel (planned)
-📂 Project Structure
-src/
- ├── components/        # Reusable UI components
- ├── context/           # Auth & Cart state management
- ├── lib/               # Maps, Delivery logic, OTP, Storage helpers
- ├── pages/             # Main pages (Feed, Item, Checkout, Orders)
- ├── routes/            # Private route protection
- └── main.tsx           # App entry & routing
-
-🗄️ Database Design (Supabase)
-Core Tables
-Table	Purpose
-profiles	User profile & KYC status
-items	Marketplace listings
-item_images	Multiple photos per item
-orders	Delivery, OTP & tracking data
-transactions	Payment logs
-🔑 Environment Variables
-
-Create a .env file:
-
-VITE_SUPABASE_URL=your_project_url
-VITE_SUPABASE_ANON_KEY=your_anon_key
-VITE_GOOGLE_MAPS_API_KEY=your_maps_api_key
-
-
-⚠ Never commit .env to GitHub.
-
-🧪 Run Locally
-npm install
+```bash
 npm run dev
+```
 
+Open the local URL printed by Vite (normally `http://localhost:5173`).
 
-App runs at:
-👉 http://localhost:5173
+## Database and storage setup
 
-🤝 Collaboration Ready
+1. Create a Supabase project.
+2. Run [`supabase-schema.sql`](./supabase-schema.sql) in the Supabase SQL editor.
+3. Create the storage buckets required by the application (`kyc_documents` as private and `item_images` according to the policies in your deployment setup).
+4. Review and test Row Level Security policies for every table and bucket. Never expose a Supabase `service_role` key in frontend environment variables.
 
-✔ GitHub repo with feature-based commits
-✔ Supabase shared project access
-✔ Modular code structure for team scaling
+## Scripts
 
-Recommended workflow:
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start Vite development server |
+| `npm run build` | Type-check and create production build |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview production build locally |
 
-git checkout -b feat/feature-name
-git commit -m "feat: description"
-git push
+## Deployment
 
-🎯 Learning Outcomes
+See [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md). Configure the Vercel project root as the repository root and add the required `VITE_` environment variables.
 
-This project demonstrates:
+## Current limitations
 
-Real-world marketplace architecture
+- Payment integration is mocked; no real payment gateway is configured.
+- External Supabase configuration, storage permissions, OAuth redirects, and RLS must be validated in the target project.
+- Automated tests are not yet included.
 
-Secure auth & user separation
+## License
 
-Cloud storage integration
-
-Geo-based delivery logic
-
-OTP verification workflows
-
-Production-style database schema evolution
-
-🚀 Future Enhancements
-
-🔹 User ratings & reviews
-🔹 In-app chat between buyer & seller
-🔹 Live delivery tracking map
-🔹 Razorpay/Stripe payment integration
-🔹 Admin dashboard
-
-👨‍💻 Developer
-
-Nikhil Dubey
-Full-Stack Developer • Systems Thinking • Real-World Architecture Focus
-
-<div align="center">
-⭐ If this project helped you learn, consider giving it a star!
-</div>
+No license file is currently included. Add a license before granting others permission to reuse or distribute this project.
